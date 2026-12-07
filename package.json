@@ -1,6 +1,6 @@
 {
   "name": "videas-wordpress",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Gutenberg block for the Videas WordPress plugin.",
   "license": "GPL-2.0-or-later",
   "private": true,

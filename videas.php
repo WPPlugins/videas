@@ -3,7 +3,7 @@
  * Plugin Name:       Videas
  * Plugin URI:        https://videas.com/en/helpdesk/wordpress-plugin/
  * Description:       Embed your Videas media (video, audio, PDF, image collections) with the Videas player, right from the editor.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            Videas
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'VIDEAS_VERSION', '0.1.0' );
+define( 'VIDEAS_VERSION', '0.1.1' );
 define( 'VIDEAS_PLUGIN_FILE', __FILE__ );
 define( 'VIDEAS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'VIDEAS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

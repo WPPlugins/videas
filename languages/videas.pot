@@ -247,7 +247,7 @@ msgstr ""
 
 #: includes/views/home/steps.php:23
 msgctxt "a step of using the block"
-msgid "Choose a media item item"
+msgid "Choose a media item"
 msgstr ""
 
 #: includes/views/home/steps.php:24
@@ -722,7 +722,7 @@ msgid "Pick the media for your widget"
 msgstr ""
 
 #: src/components/MediaBrowser.js:665
-msgid "Select a media item item"
+msgid "Select a media item"
 msgstr ""
 
 #. translators: 1: number of media loaded, 2: total number of media.
@@ -1263,7 +1263,7 @@ msgid "Insert one media, or build a widget from several."
 msgstr ""
 
 #: src/edit.js:1985
-msgid "Choose a media item item"
+msgid "Choose a media item"
 msgstr ""
 
 #: src/edit.js:1992

@@ -4,7 +4,7 @@ Tags:              video, video player, audio, gallery, embed
 Requires at least: 6.4
 Tested up to:      7.1
 Requires PHP:      8.1
-Stable tag:        0.1.0
+Stable tag:        0.1.1
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -125,6 +125,9 @@ Open the Videas menu and click "Disconnect this site", at the bottom of the page
 6. The audio player and its playlist.
 
 == Changelog ==
+
+= 0.1.1 =
+* Fix: three French labels of the media picker (« Choisir un média », « Sélectionnez un média ») showed in English.
 
 = 0.1.0 =
 * First release: one-click connection, media library and uploads in the editor, the Videas block and the `[videas]` shortcode, video, audio, image and document embeds, widgets with seven layouts and four preset styles, image viewer, and VideoObject data for search engines.
