@@ -1,0 +1,553 @@
+{
+	"translation-revision-date": "2026-08-25T07:36:03+00:00",
+	"generator": "WP-CLI/2.12.0",
+	"domain": "messages",
+	"locale_data": {
+		"messages": {
+			"": {
+				"domain": "messages",
+				"lang": "fr_FR",
+				"plural-forms": "nplurals=2; plural=(n > 1);"
+			},
+			"Upload failed.": [
+				"Échec du téléversement."
+			],
+			"Upload failed: the file could not be sent to Videas. Check the connection, then try again.": [
+				"Échec du téléversement : le fichier n’a pas pu être envoyé à Videas. Vérifiez la connexion, puis réessayez."
+			],
+			"All": [
+				"Tout"
+			],
+			"Videos": [
+				"Vidéos"
+			],
+			"Audio": [
+				"Audio"
+			],
+			"Images": [
+				"Images"
+			],
+			"PDF and documents": [
+				"PDF / docs"
+			],
+			"Collections": [
+				"Collections"
+			],
+			"Video": [
+				"Vidéo"
+			],
+			"Image": [
+				"Image"
+			],
+			"Document": [
+				"Document"
+			],
+			"Collection": [
+				"Collection"
+			],
+			"Processing": [
+				"En traitement"
+			],
+			"Error": [
+				"Erreur"
+			],
+			"Could not load the media library. Check the connection in the Videas settings.": [
+				"Impossible de charger la médiathèque. Vérifiez la connexion dans les réglages Videas."
+			],
+			"No workspace available for the upload.": [
+				"Aucun espace de travail disponible pour le téléversement."
+			],
+			"Choose Videas media": [
+				"Choisir un média Videas"
+			],
+			"All media": [
+				"Tous les médias"
+			],
+			"Uploading…": [
+				"Téléversement…"
+			],
+			"Upload": [
+				"Téléverser"
+			],
+			"Search…": [
+				"Rechercher…"
+			],
+			"No media found.": [
+				"Aucun média trouvé."
+			],
+			"Load more": [
+				"Charger plus"
+			],
+			"Select a media item item": [
+				"Sélectionnez un média"
+			],
+			"%1$d of %2$d": [
+				"%1$d sur %2$d"
+			],
+			"Cancel": [
+				"Annuler"
+			],
+			"Insert media": [
+				"Insérer le média"
+			],
+			"Video collection": [
+				"Collection de vidéos"
+			],
+			"Audio collection": [
+				"Collection d’audios"
+			],
+			"Image collection": [
+				"Collection d’images"
+			],
+			"Document collection": [
+				"Collection de documents"
+			],
+			"%d item": [
+				"%d élément",
+				"%d éléments"
+			],
+			"%d media selected": [
+				"%d média sélectionné",
+				"%d médias sélectionnés"
+			],
+			"Pick the media for your widget": [
+				"Choisissez les médias de votre widget"
+			],
+			"Create the widget": [
+				"Créer le widget"
+			],
+			"Mixed collection": [
+				"Collection mixte"
+			],
+			"Awaiting credit": [
+				"En attente de crédit"
+			],
+			"Upload in progress… %d%%": [
+				"Envoi en cours… %d %%"
+			],
+			"Videas": [
+				""
+			],
+			"Display": [
+				"Affichage"
+			],
+			"Inline": [
+				"Intégré"
+			],
+			"Popover": [
+				"Fenêtre"
+			],
+			"Autoplay": [
+				"Lecture automatique"
+			],
+			"Media": [
+				"Média"
+			],
+			"Could not load the player for this media.": [
+				"Impossible de récupérer le player de ce média."
+			],
+			"Replace media": [
+				"Remplacer le média"
+			],
+			"Replace": [
+				"Remplacer"
+			],
+			"Open in Videas": [
+				"Ouvrir dans Videas"
+			],
+			"Mode": [
+				"Mode"
+			],
+			"Button label": [
+				"Libellé du bouton"
+			],
+			"Watch the video": [
+				"Regarder la vidéo"
+			],
+			"Aspect ratio": [
+				"Format"
+			],
+			"Width": [
+				"Largeur"
+			],
+			"For example 100% or 640px.": [
+				"Ex. 100% ou 640px."
+			],
+			"Playback": [
+				"Lecture"
+			],
+			"Start muted": [
+				"Démarrer en sourdine"
+			],
+			"Loop playback": [
+				"Lecture en boucle"
+			],
+			"Show controls": [
+				"Afficher les contrôles"
+			],
+			"Captions on by default": [
+				"Sous-titres par défaut"
+			],
+			"Access: if the embed is restricted to specific domains, allow this domain in your Videas embed settings.": [
+				"Accès : si l’embed est restreint à un domaine, autorisez le domaine de ce site dans les réglages d’embed Videas."
+			],
+			"Choose a media item item": [
+				"Choisir un média"
+			],
+			"Watch": [
+				"Regarder"
+			],
+			"Videas violet": [
+				"Violet Videas"
+			],
+			"Deep violet": [
+				"Violet profond"
+			],
+			"Ink": [
+				"Encre"
+			],
+			"Teal": [
+				"Turquoise"
+			],
+			"Coral": [
+				"Corail"
+			],
+			"Trigger": [
+				"Déclencheur"
+			],
+			"Button": [
+				"Bouton"
+			],
+			"Thumbnail": [
+				"Miniature"
+			],
+			"What visitors click to open the player.": [
+				"Ce sur quoi les visiteurs cliquent pour ouvrir le lecteur."
+			],
+			"Drawer": [
+				"Tiroir"
+			],
+			"The list opens over the player, from the control bar.": [
+				"La liste s’ouvre par-dessus le lecteur, depuis la barre de contrôle."
+			],
+			"Bottom bar": [
+				"Barre en bas"
+			],
+			"A strip of items under the player.": [
+				"Une bande d’éléments sous le lecteur."
+			],
+			"Sidebar": [
+				"Barre latérale"
+			],
+			"A list of items beside the player.": [
+				"Une liste d’éléments à côté du lecteur."
+			],
+			"Full": [
+				"Complet"
+			],
+			"Track list, no waveform.": [
+				"Liste des pistes, sans forme d’onde."
+			],
+			"Slideshow": [
+				"Diaporama"
+			],
+			"Advances on its own.": [
+				"Défile tout seul."
+			],
+			"Gallery": [
+				"Galerie"
+			],
+			"Layout": [
+				"Disposition"
+			],
+			"Play the next item automatically": [
+				"Enchaîner automatiquement"
+			],
+			"Shuffle the order": [
+				"Lecture aléatoire"
+			],
+			"Show the playlist": [
+				"Afficher la liste de lecture"
+			],
+			"Show the waveform": [
+				"Afficher la forme d’onde"
+			],
+			"Seconds per image": [
+				"Secondes par image"
+			],
+			"Allow zooming": [
+				"Autoriser le zoom"
+			],
+			"Allow downloading": [
+				"Autoriser le téléchargement"
+			],
+			"Allow fullscreen": [
+				"Autoriser le plein écran"
+			],
+			"Style": [
+				"Style"
+			],
+			"Theme": [
+				"Thème"
+			],
+			"The default depends on the media type: dark for video, colourful for audio.": [
+				"Le défaut dépend du type de média : sombre pour la vidéo, coloré pour l’audio."
+			],
+			"Accent colour": [
+				"Couleur d’accent"
+			],
+			"Player accent, and the popover trigger. Leave empty for the Videas default.": [
+				"Accent du lecteur, et déclencheur en mode fenêtre. Laisser vide pour la couleur Videas par défaut."
+			],
+			"Waveform and track list.": [
+				"Forme d’onde et liste des pistes."
+			],
+			"Track list": [
+				"Liste des pistes"
+			],
+			"Compact": [
+				"Compact"
+			],
+			"Controls only, no list.": [
+				"Contrôles seuls, sans liste."
+			],
+			"The visitor moves through the images.": [
+				"Le visiteur navigue dans les images."
+			],
+			"Default": [
+				"Défaut"
+			],
+			"Light": [
+				"Clair"
+			],
+			"Dark": [
+				"Sombre"
+			],
+			"Colourful": [
+				"Coloré"
+			],
+			"Grid": [
+				"Grille"
+			],
+			"Media laid out in rows and columns.": [
+				"Médias disposés en lignes et colonnes."
+			],
+			"Carousel": [
+				"Carrousel"
+			],
+			"A single row the visitor scrolls sideways.": [
+				"Une seule rangée que le visiteur fait défiler."
+			],
+			"List": [
+				"Liste"
+			],
+			"One media per row, thumbnail on the left.": [
+				"Un média par ligne, vignette à gauche."
+			],
+			"None of the selected media could be prepared.": [
+				"Aucun des médias sélectionnés n’a pu être préparé."
+			],
+			"%d media could not be added.": [
+				"%d média n’a pas pu être ajouté.",
+				"%d médias n’ont pas pu être ajoutés."
+			],
+			"Widget": [
+				"Widget"
+			],
+			"Columns": [
+				"Colonnes"
+			],
+			"One column below 600px, whatever the setting.": [
+				"Une seule colonne sous 600 px, quel que soit le réglage."
+			],
+			"Spacing": [
+				"Espacement"
+			],
+			"Show durations": [
+				"Afficher les durées"
+			],
+			"%d media in this widget.": [
+				"%d média dans ce widget.",
+				"%d médias dans ce widget."
+			],
+			"Change the selection": [
+				"Modifier la sélection"
+			],
+			"Which kind of media should the widget hold?": [
+				"Quel type de médias pour ce widget ?"
+			],
+			"Insert one media, or build a widget from several.": [
+				"Insérez un média, ou composez un widget à partir de plusieurs."
+			],
+			"Create a widget": [
+				"Créer un widget"
+			],
+			"Slider": [
+				"Diaporama"
+			],
+			"Advance on its own": [
+				"Défiler tout seul"
+			],
+			"Stops as soon as the visitor interacts.": [
+				"S’arrête dès que le visiteur intervient."
+			],
+			"Seconds per media": [
+				"Secondes par média"
+			],
+			"Show the track list": [
+				"Afficher la liste des pistes"
+			],
+			"It replaces the list inside the player.": [
+				"Elle remplace la liste interne du lecteur."
+			],
+			"Number the tracks": [
+				"Numéroter les pistes"
+			],
+			"Play the next track automatically": [
+				"Enchaîner sur la piste suivante"
+			],
+			"Cover, waveform and controls come from the Videas player. The card adds the track list around it.": [
+				"Pochette, forme d’onde et contrôles viennent du lecteur Videas. La carte ajoute la liste des pistes autour."
+			],
+			"Access": [
+				"Accès"
+			],
+			"This media’s embed is turned off on Videas.": [
+				"L’intégration de ce média est désactivée sur Videas."
+			],
+			"Listen": [
+				"Écouter"
+			],
+			"Open the document": [
+				"Ouvrir le document"
+			],
+			"View the images": [
+				"Voir les images"
+			],
+			"This media has no thumbnail on Videas: visitors open it with a button.": [
+				"Ce média n’a pas de miniature sur Videas : les visiteurs l’ouvrent avec un bouton."
+			],
+			"%d track": [
+				"%d piste",
+				"%d pistes"
+			],
+			"Card": [
+				"Carte"
+			],
+			"audio card meta\u0004Audio collection": [
+				"Collection audio"
+			],
+			"Original": [
+				"Original"
+			],
+			"Below": [
+				"Dessous"
+			],
+			"Overlaid on hover": [
+				"Superposée au survol"
+			],
+			"Always overlaid": [
+				"Toujours superposée"
+			],
+			"None": [
+				"Aucune"
+			],
+			"Show the title on the thumbnail": [
+				"Afficher le titre sur la miniature"
+			],
+			"Show the duration on the thumbnail": [
+				"Afficher la durée sur la miniature"
+			],
+			"Player ratio": [
+				"Format du lecteur"
+			],
+			"The shape of the player that opens. The tiles take the thumbnail format.": [
+				"La forme du lecteur qui s’ouvre. Les vignettes suivent le format des miniatures."
+			],
+			"Thumbnail format": [
+				"Format des miniatures"
+			],
+			"Each picture keeps its own shape.": [
+				"Chaque image garde sa propre forme."
+			],
+			"Corner radius": [
+				"Arrondi des angles"
+			],
+			"Caption": [
+				"Légende"
+			],
+			"The media’s title, as written on Videas.": [
+				"Le titre du média, tel qu’écrit sur Videas."
+			],
+			"Show descriptions": [
+				"Afficher les descriptions"
+			],
+			"The description written on Videas, on two lines at most.": [
+				"La description écrite sur Videas, sur deux lignes au plus."
+			],
+			"One media at a time, with arrows and a progress bar.": [
+				"Un média à la fois, avec des flèches et une barre de progression."
+			],
+			"Mosaic": [
+				"Mosaïque"
+			],
+			"Columns of pictures, each in its own format.": [
+				"Des colonnes d’images, chacune dans son propre format."
+			],
+			"Justified": [
+				"Justifiée"
+			],
+			"Rows of equal height that fill the width.": [
+				"Des rangées de même hauteur qui remplissent la largeur."
+			],
+			"Featured": [
+				"À la une"
+			],
+			"The first media large, with its description; the others beside it.": [
+				"Le premier média en grand, avec sa description ; les autres à côté."
+			],
+			"Minimal": [
+				"Minimal"
+			],
+			"A grid, slightly rounded corners, the titles below.": [
+				"Une grille, des angles légèrement arrondis, les titres dessous."
+			],
+			"Catalogue": [
+				"Catalogue"
+			],
+			"A grid, the titles over the pictures, the durations shown.": [
+				"Une grille, les titres sur les images, les durées affichées."
+			],
+			"Photo gallery": [
+				"Galerie photo"
+			],
+			"A justified gallery, close together, with no captions.": [
+				"Une galerie justifiée, serrée, sans légende."
+			],
+			"Cinema": [
+				"Cinéma"
+			],
+			"The first media featured, on a dark background.": [
+				"Le premier média à la une, sur fond sombre."
+			],
+			"Sets several options at once; each stays editable.": [
+				"Règle plusieurs options d’un coup ; chacune reste modifiable."
+			],
+			"A click on a picture opens it in a viewer, with the others beside it.": [
+				"Un clic sur une image l’ouvre dans une visionneuse, avec les autres à côté."
+			],
+			"Two columns below 600px, whatever the setting.": [
+				"Deux colonnes sous 600 px, quel que soit le réglage."
+			],
+			"This site’s Videas connection does not allow browsing the media library (%s). An administrator can grant it: disconnect in the Videas settings, then connect again and keep that permission checked.": [
+				"La connexion de ce site à Videas ne permet pas de parcourir la médiathèque (%s). Un administrateur peut l’accorder : se déconnecter dans les réglages Videas, puis se reconnecter en laissant cette permission cochée."
+			],
+			"This site’s Videas connection does not allow inserting media (%s). An administrator can grant it: disconnect in the Videas settings, then connect again and keep that permission checked.": [
+				"La connexion de ce site à Videas ne permet pas d’insérer des médias (%s). Un administrateur peut l’accorder : se déconnecter dans les réglages Videas, puis se reconnecter en laissant cette permission cochée."
+			],
+			"This site’s Videas connection does not allow uploading media (%s). An administrator can grant it: disconnect in the Videas settings, then connect again and keep that permission checked.": [
+				"La connexion de ce site à Videas ne permet pas de téléverser des médias (%s). Un administrateur peut l’accorder : se déconnecter dans les réglages Videas, puis se reconnecter en laissant cette permission cochée."
+			]
+		}
+	}
+}

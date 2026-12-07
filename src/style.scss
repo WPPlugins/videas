@@ -1,0 +1,1339 @@
+/* --- Widget audio ---------------------------------------------------------
+   Un lecteur plus une liste de pistes, dans une carte. On ne redessine pas les
+   contrôles : le player audio Videas fournit déjà pochette, forme d'onde,
+   progression et lecture. Ce qui manquait, c'est l'enchaînement — d'où la liste,
+   et le changement de piste par réécriture de la source de l'iframe (le SDK du
+   player ne sait pas charger un autre média).
+   -------------------------------------------------------------------------- */
+
+/* Hauteur plancher des lecteurs audio.
+   Le player audio annonce d'abord une hauteur intermédiaire (96px : sa seule
+   barre de contrôle), puis la vraie une fois sa mise en page faite — et cette
+   correction n'arrive **que lorsque l'iframe entre dans le champ de vision**.
+   Sous la ligne de flottaison, le lecteur restait donc rogné à 96px. Un plancher
+   égal à la hauteur qu'on déclare au départ évite le rognage sans jamais
+   empêcher l'iframe de grandir ensuite. */
+.videas-embed--audio iframe,
+.videas-audio__player iframe {
+	min-height: 180px;
+}
+
+.videas-audio {
+	--videas-widget-accent: #884aff;
+	--videas-audio-surface: #fff;
+	--videas-audio-border: rgba(20, 12, 45, 0.1);
+	--videas-audio-text: #1c1830;
+	--videas-audio-muted: rgba(28, 24, 48, 0.55);
+	--videas-audio-hover: rgba(20, 12, 45, 0.04);
+
+	background: var(--videas-audio-surface);
+	color: var(--videas-audio-text);
+	border: 1px solid var(--videas-audio-border);
+	border-radius: 14px;
+	overflow: hidden;
+
+	&.is-dark {
+		--videas-audio-surface: #17141f;
+		--videas-audio-border: rgba(255, 255, 255, 0.12);
+		--videas-audio-text: #f4f2f8;
+		--videas-audio-muted: rgba(244, 242, 248, 0.55);
+		--videas-audio-hover: rgba(255, 255, 255, 0.06);
+	}
+}
+
+/* Le player signale sa hauteur par postMessage ; 180px n'est qu'un préalable
+   pour éviter le saut de mise en page avant son premier message. */
+.videas-audio__player iframe {
+	display: block;
+	width: 100%;
+	height: 180px;
+	border: 0;
+}
+
+.videas-audio__list {
+	border-top: 1px solid var(--videas-audio-border);
+	/* Au-delà d'une dizaine de pistes, la carte prendrait toute la page. */
+	max-height: 320px;
+	overflow-y: auto;
+}
+
+.videas-audio__row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 11px 16px;
+	background: none;
+	border: 0;
+	border-bottom: 1px solid var(--videas-audio-border);
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+
+	&:last-child { border-bottom: 0; }
+	&:hover { background: var(--videas-audio-hover); }
+
+	&:focus-visible {
+		outline: 2px solid var(--videas-widget-accent);
+		outline-offset: -2px;
+	}
+
+	&.is-active {
+		background: var(--videas-audio-hover);
+
+		.videas-audio__num,
+		.videas-audio__name { color: var(--videas-widget-accent); }
+		.videas-audio__name { font-weight: 600; }
+	}
+}
+
+.videas-audio__num {
+	flex: none;
+	width: 1.5em;
+	font-size: 0.8125em;
+	font-variant-numeric: tabular-nums;
+	color: var(--videas-audio-muted);
+}
+
+.videas-audio__name {
+	flex: 1;
+	min-width: 0;
+	font-size: 0.9375em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.videas-audio__time {
+	flex: none;
+	font-size: 0.8125em;
+	font-variant-numeric: tabular-nums;
+	color: var(--videas-audio-muted);
+}
+
+/**
+ * Styles du widget Videas — chargés côté public ET dans l'éditeur.
+ *
+ * Le widget est une disposition dessinée par le plugin (grille, carrousel,
+ * liste) autour de N médias. Chaque cellule délègue la lecture au loader
+ * `/embed.js` en mode fenêtre, donc rien ici ne touche au player lui-même :
+ * uniquement l'agencement des vignettes.
+ *
+ * Les réglages du bloc arrivent en propriétés personnalisées, ce qui évite
+ * d'écrire un style en ligne par cellule.
+ */
+
+.videas-widget {
+	--videas-widget-columns: 3;
+	--videas-widget-gap: 16px;
+	--videas-widget-accent: #884aff;
+
+	display: grid;
+	gap: var(--videas-widget-gap);
+	grid-template-columns: repeat(var(--videas-widget-columns), minmax(0, 1fr));
+}
+
+/* Carousel: a horizontal strip, scrolled natively with snapping. The root does
+   not scroll — the track does, and the controls sit under it. */
+.videas-widget--carousel {
+	display: block;
+	position: relative;
+	/* How much of the next tile shows past the edge: it says there is more. */
+	--videas-widget-peek: 0.3;
+}
+
+.videas-widget--carousel.videas-widget--fits {
+	--videas-widget-peek: 0;
+}
+
+.videas-widget--carousel .videas-widget__track {
+	grid-auto-columns: calc(
+		(100% - var(--videas-widget-columns) * var(--videas-widget-gap)) /
+			(var(--videas-widget-columns) + var(--videas-widget-peek))
+	);
+
+	> * { scroll-snap-align: start; }
+}
+
+.videas-widget--carousel.videas-widget--fits .videas-widget__track {
+	grid-auto-columns: calc(
+		(100% - (var(--videas-widget-columns) - 1) * var(--videas-widget-gap)) /
+			var(--videas-widget-columns)
+	);
+}
+
+/* Slider: one media at a time. The track scrolls natively; view.js only
+   drives `scrollTo` from the arrows. */
+.videas-widget--slider {
+	display: block;
+	position: relative;
+}
+
+.videas-widget__track {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 100%;
+	gap: var(--videas-widget-gap);
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	overscroll-behavior-x: contain;
+	/* Room above and below for a tile's focus ring, which the scrolling box
+	   would clip; across, the ring is drawn inside the tile (below). */
+	padding: 4px 0 10px;
+
+	> * { scroll-snap-align: center; }
+
+	/* A discreet scrollbar: the fallback when no script wired the controls. */
+	scrollbar-width: thin;
+	scrollbar-color: var(--videas-widget-accent) rgba(0, 0, 0, 0.08);
+
+	&::-webkit-scrollbar { height: 8px; }
+	&::-webkit-scrollbar-track {
+		background: rgba(0, 0, 0, 0.08);
+		border-radius: 4px;
+	}
+	&::-webkit-scrollbar-thumb {
+		background: var(--videas-widget-accent);
+		border-radius: 4px;
+	}
+}
+
+/* A tile at the track's edge would lose the left or right of its ring. */
+.videas-widget__track .videas-tile .videas-tile__open:focus-visible {
+	outline-width: 3px;
+	outline-offset: -3px;
+}
+
+/* Under the track: a 3px progress bar, then the arrows, outside the pictures. */
+.videas-widget__controls {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.videas-widget__progress {
+	position: relative;
+	flex: 1 1 auto;
+	height: 3px;
+	margin-right: 8px;
+	overflow: hidden;
+	border-radius: 3px;
+	background: rgba(127, 127, 127, 0.22);
+}
+
+.videas-widget__progress-bar {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: var(--videas-progress-start, 0%);
+	width: var(--videas-progress-size, 100%);
+	border-radius: 3px;
+	background: var(--videas-widget-accent);
+	transition: left 0.15s linear;
+}
+
+/* Two classes: a theme's `button` rules lose. */
+.videas-widget .videas-widget__nav {
+	flex: none;
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: 36px;
+	height: 36px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid rgba(127, 127, 127, 0.4);
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+	&:hover {
+		border-color: var(--videas-widget-accent);
+		background: var(--videas-widget-accent);
+		color: #fff;
+	}
+
+	&:focus {
+		outline: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--videas-widget-accent);
+		outline-offset: 2px;
+	}
+
+	svg { width: 20px; height: 20px; fill: currentColor; }
+}
+
+/* Without a script the controls would be inert: hidden, and the native
+   scrolling takes over (swipe, wheel, scrollbar). */
+.videas-widget:not([data-videas-scroller='on']) .videas-widget__controls {
+	display: none;
+}
+
+/* Wired, the progress bar replaces the scrollbar. */
+.videas-widget[data-videas-scroller='on'] .videas-widget__track {
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar { display: none; }
+}
+
+/* An arrow at the end of the course has nothing to do: it is dimmed rather
+   than removed, so that the row does not jump. */
+.videas-widget .videas-widget__nav[disabled] {
+	opacity: 0.35;
+	cursor: default;
+	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.videas-widget__progress-bar,
+	.videas-widget .videas-widget__nav {
+		transition: none;
+	}
+}
+
+/* List: one row per media — a 150px thumbnail with its duration chip, the
+   title and the description, and a round button. The whole row opens the
+   media (view.js); a hovered row is tinted #fbf9ff. */
+.videas-widget--playlist {
+	grid-template-columns: 1fr;
+	gap: max(4px, calc(var(--videas-widget-gap) / 2));
+
+	.videas-widget__item {
+		display: grid;
+		grid-template-columns: 150px minmax(0, 1fr) 36px;
+		gap: 16px;
+		align-items: center;
+		padding: 8px;
+		border-radius: calc(var(--videas-widget-radius, 12px) + 4px);
+		cursor: pointer;
+		transition: background-color 0.15s ease;
+
+		&:hover {
+			background: #fbf9ff;
+			color: #1d2327;
+		}
+	}
+
+	.videas-widget__meta { padding: 0; }
+
+	.videas-tile__foot {
+		right: 6px;
+		bottom: 6px;
+		left: 6px;
+	}
+
+	.videas-tile__pill {
+		width: 30px;
+		height: 30px;
+
+		svg { width: 14px; height: 14px; }
+	}
+
+	.videas-widget__title {
+		font-size: 1em;
+	}
+}
+
+.videas-widget__description {
+	display: -webkit-box;
+	margin-top: 4px;
+	overflow: hidden;
+	font-size: 0.875em;
+	line-height: 1.45;
+	opacity: 0.72;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+.videas-widget__go {
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: 36px;
+	height: 36px;
+	border: 1px solid rgba(127, 127, 127, 0.4);
+	border-radius: 50%;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+	svg {
+		width: 16px;
+		height: 16px;
+		fill: currentColor;
+	}
+}
+
+.videas-widget__item:hover .videas-widget__go,
+.videas-widget__item:focus-within .videas-widget__go {
+	border-color: var(--videas-widget-accent);
+	background: var(--videas-widget-accent);
+	color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.videas-widget--playlist .videas-widget__item,
+	.videas-widget__go {
+		transition: none;
+	}
+}
+
+.videas-widget__item {
+	min-width: 0;
+}
+
+/* --- Tiles ---------------------------------------------------------------
+   A widget's cells and a single media's popover thumbnail are drawn by the
+   plugin (Videas_Render::widget_cell() and single_tile()): the picture fills
+   the tile, and what opens it is discreet — a frosted-glass pill that fills
+   with the accent on hover, the duration in a dark chip. A click opens the
+   loader's popover through its button trigger, mounted hidden beside the tile
+   (view.js), as for the audio card. The editor's preview renders the same
+   classes. Violet is #884aff alone, under white glyphs only.
+   -------------------------------------------------------------------------- */
+.videas-tile {
+	--videas-tile-accent: var(--videas-widget-accent, #884aff);
+	--videas-tile-radius: var(--videas-widget-radius, 12px);
+	position: relative;
+	display: block;
+	min-width: 0;
+}
+
+/* Two classes: a theme's `button` rules (`.entry-content button`…) lose. */
+.videas-tile .videas-tile__open {
+	position: relative;
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	border-radius: var(--videas-tile-radius);
+	background: #fbf9ff;
+	box-shadow: 0 1px 2px rgba(20, 12, 45, 0.06), 0 6px 18px -10px rgba(20, 12, 45, 0.28);
+	color: #fff;
+	font: inherit;
+	line-height: 1.3;
+	letter-spacing: normal;
+	text-align: left;
+	text-decoration: none;
+	text-transform: none;
+	cursor: pointer;
+	transition: box-shadow 0.2s ease;
+
+	&:hover {
+		background: #fbf9ff;
+		color: #fff;
+		box-shadow: 0 1px 2px rgba(20, 12, 45, 0.08), 0 10px 24px -10px rgba(20, 12, 45, 0.36);
+	}
+
+	&:focus {
+		outline: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--videas-tile-accent);
+		outline-offset: 2px;
+	}
+}
+
+.videas-tile .videas-tile__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	margin: 0;
+	object-fit: cover;
+	transition: transform 0.2s ease, opacity 0.3s ease;
+
+	/* Until it has loaded (view.js): the tile shows its tint. */
+	&.is-loading {
+		opacity: 0;
+	}
+}
+
+.videas-tile__open:hover .videas-tile__img,
+.videas-tile__open:focus-visible .videas-tile__img {
+	transform: scale(1.04);
+}
+
+/* The bottom gradient a caption or a pill reads on. */
+.videas-tile__shade {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, rgba(12, 8, 24, 0.55), rgba(12, 8, 24, 0) 45%);
+	opacity: 0;
+	transition: opacity 0.2s ease;
+	pointer-events: none;
+}
+
+/* A video's pill reads on any picture, a bright sky included. */
+.videas-tile--video .videas-tile__shade {
+	opacity: 0.6;
+}
+
+.videas-tile--single.has-foot .videas-tile__shade,
+.videas-tile--video .videas-tile__open:hover .videas-tile__shade,
+.videas-tile--video .videas-tile__open:focus-visible .videas-tile__shade {
+	opacity: 1;
+}
+
+.videas-tile__foot {
+	position: absolute;
+	right: 10px;
+	bottom: 10px;
+	left: 10px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+	pointer-events: none;
+}
+
+.videas-tile__pill {
+	flex: none;
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: 38px;
+	height: 38px;
+	border: 1px solid rgba(255, 255, 255, 0.45);
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.22);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	box-shadow: 0 2px 10px rgba(12, 8, 24, 0.18);
+	color: #fff;
+	transition: background-color 0.2s ease, border-color 0.2s ease;
+
+	svg {
+		width: 18px;
+		height: 18px;
+		fill: currentColor;
+	}
+}
+
+.videas-tile__open:hover .videas-tile__pill,
+.videas-tile__open:focus-visible .videas-tile__pill {
+	border-color: var(--videas-tile-accent);
+	background: var(--videas-tile-accent);
+}
+
+/* A single media's tile is larger: its caption and its margin grow with it. */
+.videas-tile--single .videas-tile__foot {
+	right: 16px;
+	bottom: 14px;
+	left: 16px;
+}
+
+.videas-tile--single .videas-tile__caption {
+	font-size: 17px;
+}
+
+/* A single media's pill: 64px, in the centre. */
+.videas-tile--single > .videas-tile__open > .videas-tile__pill {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 64px;
+	height: 64px;
+	transform: translate(-50%, -50%);
+
+	svg {
+		width: 28px;
+		height: 28px;
+	}
+}
+
+.videas-tile__duration {
+	flex: none;
+	margin-left: auto;
+	padding: 3px 7px;
+	border-radius: 6px;
+	background: rgba(12, 8, 24, 0.72);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
+}
+
+.videas-tile__caption {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	color: #fff;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.3;
+	text-shadow: 0 1px 2px rgba(12, 8, 24, 0.4);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* An image is not played but enlarged: nothing on it at rest; on hover or
+   keyboard focus, the zoom, the gradient and a 32px glass « expand » in the
+   corner. A touch screen has no hover: the corner icon stays there. */
+.videas-tile__expand {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: 32px;
+	height: 32px;
+	border: 1px solid rgba(255, 255, 255, 0.45);
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.22);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	box-shadow: 0 2px 10px rgba(12, 8, 24, 0.18);
+	color: #fff;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+	pointer-events: none;
+
+	svg {
+		width: 16px;
+		height: 16px;
+		fill: currentColor;
+	}
+}
+
+.videas-tile--image .videas-tile__open:hover,
+.videas-tile--image .videas-tile__open:focus-visible {
+	.videas-tile__expand,
+	.videas-tile__shade {
+		opacity: 1;
+	}
+}
+
+@media (hover: none) {
+	.videas-tile__expand {
+		opacity: 1;
+	}
+}
+
+/* In a widget's tile the caption takes a line of its own, above the pill and
+   the chip, on two lines at most. */
+.videas-widget .videas-tile__foot {
+	flex-wrap: wrap;
+	row-gap: 6px;
+}
+
+.videas-widget .videas-tile__caption {
+	flex-basis: 100%;
+	order: -1;
+	display: -webkit-box;
+	font-size: 14px;
+	white-space: normal;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+/* The caption over the picture: always (« Catalogue »), or on hover and on
+   keyboard focus — and always on a touch screen, which has no hover. */
+.videas-widget--caption-overlay .videas-tile__shade,
+.videas-widget--caption-hover .videas-tile__open:hover .videas-tile__shade,
+.videas-widget--caption-hover .videas-tile__open:focus-visible .videas-tile__shade {
+	opacity: 1;
+}
+
+/* Taller and darker: the caption stands higher than a pill. */
+.videas-widget--caption-overlay .videas-tile__shade,
+.videas-widget--caption-hover .videas-tile__shade {
+	background: linear-gradient(to top, rgba(12, 8, 24, 0.72), rgba(12, 8, 24, 0) 75%);
+}
+
+.videas-widget--caption-hover .videas-tile__caption {
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+.videas-widget--caption-hover .videas-tile__open:hover .videas-tile__caption,
+.videas-widget--caption-hover .videas-tile__open:focus-visible .videas-tile__caption {
+	opacity: 1;
+}
+
+@media (hover: none) {
+	.videas-widget--caption-hover .videas-tile__caption,
+	.videas-widget--caption-hover .videas-tile__shade {
+		opacity: 1;
+	}
+}
+
+/* The pictures' own format: the tile takes the picture's ratio once it is
+   known (view.js), a 4:3 box until then. */
+.videas-widget.videas-widget--original .videas-tile {
+	aspect-ratio: var(--videas-tile-own-ratio, 4 / 3);
+}
+
+/* The loader's placeholder, mounted as a button trigger that the tile clicks:
+   out of the tab order and of the accessibility tree, as the audio card's. */
+.videas-tile__embed {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.videas-widget .videas-tile {
+	aspect-ratio: var(--videas-tile-ratio, 16 / 9);
+}
+
+/* A list's thumbnail is 16:9 whatever the format: its rows stay even. */
+.videas-widget.videas-widget--playlist .videas-tile {
+	aspect-ratio: 16 / 9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.videas-tile .videas-tile__open,
+	.videas-tile .videas-tile__img,
+	.videas-tile__shade,
+	.videas-tile__pill,
+	.videas-tile__expand,
+	.videas-widget--caption-hover .videas-tile__caption {
+		transition: none;
+	}
+
+	.videas-tile__open:hover .videas-tile__img,
+	.videas-tile__open:focus-visible .videas-tile__img {
+		transform: none;
+	}
+}
+
+.videas-widget__meta {
+	/* Un <span> : resté en ligne autour d'un titre en bloc, il ouvrait une
+	   ligne vide d'une trentaine de pixels entre la vignette et le titre. */
+	display: block;
+	padding: 8px 2px 0;
+	min-width: 0;
+}
+
+.videas-widget__title {
+	display: block;
+	font-size: 0.875em;
+	font-weight: 600;
+	line-height: 1.35;
+	/* Deux lignes maximum : au-delà, les cellules d'une même rangée se
+	   désalignent selon la longueur des titres. */
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+/* --- Mosaic, justified gallery, featured ------------------------------------
+   The mosaic lays the pictures out in columns, each in its own format — pure
+   CSS `columns`. The justified gallery fills rows of equal height: each item
+   grows in proportion to its picture's ratio, which view.js reads once the
+   picture has loaded (a 4:3 box until then), so the heights stay equal; the
+   last row keeps its height instead of stretching. The featured layout puts
+   the first media large, with its title, description and duration, and the
+   others around it in two columns. */
+.videas-widget--masonry {
+	display: block;
+	column-count: var(--videas-widget-columns);
+	column-gap: var(--videas-widget-gap);
+
+	.videas-widget__item {
+		margin-bottom: var(--videas-widget-gap);
+		break-inside: avoid;
+	}
+}
+
+.videas-widget--justified {
+	--videas-row-height: 220px;
+	display: flex;
+	flex-wrap: wrap;
+
+	.videas-widget__item {
+		flex-grow: calc(var(--videas-tile-own-ratio, 4 / 3));
+		flex-shrink: 1;
+		flex-basis: calc(var(--videas-tile-own-ratio, 4 / 3) * var(--videas-row-height));
+	}
+
+	/* The last row's filler: it takes what is left, so the pictures of a short
+	   last row keep the row height. */
+	&::after {
+		content: '';
+		flex-grow: 1000000;
+	}
+}
+
+.videas-widget--featured {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: stretch;
+}
+
+/* The lead is as tall as the media beside it, titles included. */
+.videas-widget--featured .videas-widget__item--lead {
+	display: flex;
+	flex-direction: column;
+
+	.videas-tile {
+		flex: 1 1 auto;
+		min-height: 240px;
+		aspect-ratio: auto;
+	}
+}
+
+.videas-widget__rest {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--videas-widget-gap);
+	min-width: 0;
+}
+
+/* The lead's title, description and duration stand over its picture,
+   whatever the caption option says of the others. */
+.videas-widget .videas-widget__item--lead {
+	.videas-tile__shade,
+	.videas-tile__caption {
+		opacity: 1;
+	}
+
+	.videas-tile__shade {
+		background: linear-gradient(to top, rgba(12, 8, 24, 0.78), rgba(12, 8, 24, 0) 70%);
+	}
+
+	.videas-tile__foot {
+		right: 16px;
+		bottom: 16px;
+		left: 16px;
+	}
+
+	.videas-tile__caption {
+		font-size: 20px;
+		font-weight: 700;
+	}
+
+	.videas-tile__pill {
+		width: 44px;
+		height: 44px;
+	}
+}
+
+.videas-tile__summary {
+	display: -webkit-box;
+	flex-basis: 100%;
+	order: -1;
+	overflow: hidden;
+	color: rgba(255, 255, 255, 0.86);
+	font-size: 14px;
+	line-height: 1.45;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+/* « Cinéma »: the featured layout on a dark panel. */
+.videas-widget--dark {
+	box-sizing: border-box;
+	padding: 16px;
+	border-radius: calc(var(--videas-widget-radius, 12px) + 4px);
+	background: #17141f;
+	color: #f4f2f8;
+}
+
+/* Une seule colonne sous 600px : trois vignettes côte à côte sur mobile ne
+   sont plus cliquables. Le carrousel garde sa bande, c'est son intérêt. */
+@media (max-width: 600px) {
+	.videas-widget:not(.videas-widget--carousel) {
+		grid-template-columns: 1fr;
+	}
+
+	/* The carousel keeps its strip, at a tile and a quarter: three columns on a
+	   phone gave 70px tiles. The quarter that shows says there is more. */
+	.videas-widget--carousel.videas-widget .videas-widget__track {
+		grid-auto-columns: 78%;
+	}
+
+	/* Une largeur en pourcentage (bloc aligné à gauche, centré à 50 %…) laissait
+	   un lecteur de 175px, dont le titre et le bouton remplissaient l'image :
+	   sur un téléphone, le bloc reprend toute la largeur. Une largeur en pixels
+	   est déjà plafonnée à 100 %. */
+	.wp-block-videas-media[style*="%"]:not(.alignwide):not(.alignfull) {
+		float: none;
+		width: 100% !important;
+		margin-inline: 0;
+	}
+
+	/* Une collection d'images en 16:9 n'a que ~220px de haut sur un téléphone,
+	   que la barre d'outils, la légende et les vignettes du lecteur
+	   occupaient presque entièrement : l'image disparaissait. */
+	.videas-embed--images iframe {
+		min-height: 360px;
+	}
+
+	/* A mosaic keeps two columns, a justified gallery shorter rows. */
+	.videas-widget--masonry {
+		column-count: 2;
+	}
+
+	.videas-widget--justified {
+		--videas-row-height: 130px;
+	}
+
+	/* The featured lead on top, the others in a strip that scrolls below. */
+	.videas-widget__rest {
+		grid-auto-flow: column;
+		grid-auto-columns: 62%;
+		grid-template-columns: none;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		overscroll-behavior-x: contain;
+		padding: 4px 0 6px;
+
+		> * { scroll-snap-align: start; }
+
+		.videas-tile .videas-tile__open:focus-visible {
+			outline-width: 3px;
+			outline-offset: -3px;
+		}
+	}
+
+	.videas-widget .videas-widget__item--lead .videas-tile__caption {
+		font-size: 16px;
+	}
+
+	.videas-widget--featured .videas-widget__item--lead .videas-tile {
+		min-height: 0;
+		aspect-ratio: var(--videas-tile-ratio, 16 / 9);
+	}
+
+	.videas-widget--playlist .videas-widget__item {
+		grid-template-columns: 110px minmax(0, 1fr) 32px;
+		gap: 12px;
+		padding: 6px;
+	}
+
+	.videas-widget--playlist .videas-widget__go {
+		width: 32px;
+		height: 32px;
+	}
+}
+
+/* --- Audio card ---------------------------------------------------------
+   An audio's popover trigger, drawn by the plugin (Videas_Render::audio_card()):
+   the loader's thumbnail trigger is a 16:9 banner, which cropped a square cover
+   to a strip under an oversized play button. The card opens the loader's own
+   button trigger, mounted beside it and hidden (view.js). The editor's preview
+   renders the same classes, which is why they live in this stylesheet.
+   Videas' violet is #884aff alone, and violet sits only on white or #fbf9ff.
+   -------------------------------------------------------------------------- */
+.videas-audio-card-wrap {
+	position: relative;
+}
+
+/* Two classes: a theme's `button` rules (`.entry-content button`…) lose. */
+.videas-audio-card-wrap .videas-audio-card {
+	--videas-card-surface: #fff;
+	--videas-card-border: #ece9f4;
+	--videas-card-text: #1d2327;
+	--videas-card-meta: #50575e;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	width: 100%;
+	max-width: 560px;
+	margin: 0;
+	padding: 12px;
+	border: 1px solid var(--videas-card-border);
+	border-radius: 14px;
+	background: var(--videas-card-surface);
+	box-shadow: 0 6px 20px -12px rgba(60, 30, 140, 0.35);
+	color: var(--videas-card-text);
+	font: inherit;
+	line-height: 1.3;
+	letter-spacing: normal;
+	text-align: left;
+	text-transform: none;
+	text-decoration: none;
+	cursor: pointer;
+	transition: box-shadow 0.15s ease, transform 0.15s ease;
+
+	&:hover {
+		background: var(--videas-card-surface);
+		color: var(--videas-card-text);
+		box-shadow: 0 10px 26px -12px rgba(60, 30, 140, 0.45);
+		transform: translateY(-1px);
+	}
+
+	&:focus {
+		outline: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid #884aff;
+		outline-offset: 2px;
+	}
+}
+
+/* An aligned block keeps its card on its side. */
+.aligncenter .videas-audio-card-wrap .videas-audio-card {
+	margin-inline: auto;
+}
+
+.alignright .videas-audio-card-wrap .videas-audio-card {
+	margin-left: auto;
+}
+
+.videas-audio-card-wrap .videas-audio-card--dark {
+	--videas-card-surface: #17141f;
+	--videas-card-border: rgba(255, 255, 255, 0.12);
+	--videas-card-text: #f4f2f8;
+	--videas-card-meta: rgba(244, 242, 248, 0.7);
+}
+
+.videas-audio-card__cover {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 80px;
+	height: 80px;
+	overflow: hidden;
+	border-radius: 10px;
+	background: #fbf9ff;
+	color: #884aff;
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		margin: 0;
+		object-fit: cover;
+	}
+
+	svg {
+		width: 40%;
+		height: 40%;
+		fill: currentColor;
+	}
+}
+
+.videas-audio-card__text {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.videas-audio-card__title {
+	overflow: hidden;
+	color: var(--videas-card-text);
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.3;
+	/* Two lines at most: a long title would otherwise grow the card. */
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+.videas-audio-card__meta {
+	color: var(--videas-card-meta);
+	font-size: 13px;
+	font-weight: 400;
+}
+
+.videas-audio-card__play {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	background: var(--videas-card-accent, #884aff);
+	color: #fff;
+
+	svg {
+		width: 22px;
+		height: 22px;
+		/* The triangle reads off-centre to the left. */
+		margin-left: 2px;
+		fill: currentColor;
+	}
+}
+
+.videas-audio-card__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* The loader's placeholder, mounted as a button trigger that the card clicks.
+   `visibility: hidden` keeps its button out of the tab order and the
+   accessibility tree, and a script's click() still reaches it; the box takes
+   no room. The loader mounts it regardless: it checks no visibility. */
+.videas-audio-card__embed {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+@media (max-width: 600px) {
+	.videas-audio-card-wrap .videas-audio-card {
+		gap: 12px;
+	}
+
+	.videas-audio-card__cover {
+		width: 56px;
+		height: 56px;
+	}
+
+	.videas-audio-card__play {
+		width: 40px;
+		height: 40px;
+
+		svg {
+			width: 18px;
+			height: 18px;
+		}
+	}
+}
+
+/* --- Image viewer --------------------------------------------------------
+   Drawn by view.js over the page when a picture of an image widget is
+   clicked: the picture, its caption, a « 3 / 12 » counter, arrows, a strip
+   of thumbnails, full screen and close. Glass buttons, white glyphs.
+   -------------------------------------------------------------------------- */
+.videas-viewer {
+	position: fixed;
+	inset: 0;
+	z-index: 2147483600;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	padding: 12px 16px 16px;
+	background: rgba(12, 8, 24, 0.97);
+	color: #fff;
+	font-family: inherit;
+	animation: videas-viewer-in 0.2s ease;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+}
+
+@keyframes videas-viewer-in {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+.videas-viewer__bar {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 8px;
+}
+
+.videas-viewer__counter {
+	margin-right: auto;
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+	opacity: 0.85;
+}
+
+/* Two classes: a theme's `button` rules lose. */
+.videas-viewer .videas-viewer__btn {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid rgba(255, 255, 255, 0.45);
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.12);
+	color: #fff;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+
+	svg {
+		width: 22px;
+		height: 22px;
+		fill: currentColor;
+	}
+
+	&:hover {
+		border-color: #884aff;
+		background: #884aff;
+		color: #fff;
+	}
+
+	&:focus {
+		outline: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
+	}
+}
+
+.videas-viewer__stage {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+	min-height: 0;
+	padding: 12px 0;
+	/* A horizontal swipe is the viewer's; a vertical one stays the browser's. */
+	touch-action: pan-y;
+}
+
+.videas-viewer__figure {
+	display: flex;
+	flex: 0 1 auto;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+	max-width: 100%;
+	max-height: 100%;
+	margin: 0;
+}
+
+.videas-viewer__img {
+	display: block;
+	min-height: 0;
+	max-width: 100%;
+	max-height: calc(100vh - 220px);
+	border-radius: 8px;
+	object-fit: contain;
+	user-select: none;
+	-webkit-user-drag: none;
+}
+
+.videas-viewer:fullscreen .videas-viewer__img {
+	max-height: calc(100vh - 200px);
+}
+
+.videas-viewer__caption {
+	max-width: 60ch;
+	font-size: 15px;
+	line-height: 1.4;
+	text-align: center;
+}
+
+.videas-viewer__strip {
+	display: flex;
+	flex: none;
+	justify-content: safe center;
+	gap: 8px;
+	overflow-x: auto;
+	padding: 4px;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+}
+
+.videas-viewer .videas-viewer__thumb {
+	flex: none;
+	width: 64px;
+	height: 48px;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.08);
+	cursor: pointer;
+	opacity: 0.55;
+	transition: opacity 0.15s ease;
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		object-fit: cover;
+	}
+
+	&:hover,
+	&[aria-current='true'] {
+		opacity: 1;
+	}
+
+	&[aria-current='true'] {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
+	}
+
+	&:focus {
+		outline: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
+		opacity: 1;
+	}
+}
+
+@media (max-width: 600px) {
+	.videas-viewer {
+		padding: 10px 10px 12px;
+	}
+
+	/* On a phone the arrows sit over the picture's edges, and a swipe does
+	   their job too. */
+	.videas-viewer__stage {
+		position: relative;
+		gap: 0;
+	}
+
+	.videas-viewer .videas-viewer__btn--previous,
+	.videas-viewer .videas-viewer__btn--next {
+		position: absolute;
+		top: 50%;
+		z-index: 1;
+		width: 40px;
+		height: 40px;
+		background: rgba(12, 8, 24, 0.45);
+		transform: translateY(-50%);
+	}
+
+	.videas-viewer .videas-viewer__btn--previous { left: 4px; }
+	.videas-viewer .videas-viewer__btn--next { right: 4px; }
+
+	.videas-viewer__img {
+		max-height: calc(100vh - 200px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.videas-viewer {
+		animation: none;
+	}
+
+	.videas-viewer .videas-viewer__btn,
+	.videas-viewer .videas-viewer__thumb {
+		transition: none;
+	}
+}

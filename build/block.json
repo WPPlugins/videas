@@ -1,0 +1,230 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "videas/media",
+  "version": "0.1.0",
+  "title": "Videas",
+  "category": "media",
+  "icon": "video-alt3",
+  "description": "Embed Videas media (video, audio, PDF, image collection) with the Videas player.",
+  "keywords": [
+    "videas",
+    "video",
+    "audio",
+    "pdf",
+    "embed"
+  ],
+  "textdomain": "videas",
+  "supports": {
+    "html": false,
+    "align": [
+      "left",
+      "center",
+      "right",
+      "wide",
+      "full"
+    ]
+  },
+  "attributes": {
+    "embedId": {
+      "type": "string",
+      "default": ""
+    },
+    "assetType": {
+      "type": "string",
+      "default": ""
+    },
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "description": {
+      "type": "string",
+      "default": ""
+    },
+    "uploadDate": {
+      "type": "string",
+      "default": ""
+    },
+    "thumbnailUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "duration": {
+      "type": "string",
+      "default": ""
+    },
+    "itemCount": {
+      "type": "number",
+      "default": 0
+    },
+    "popoverShowTitle": {
+      "type": "boolean",
+      "default": true
+    },
+    "popoverShowDuration": {
+      "type": "boolean",
+      "default": true
+    },
+    "mode": {
+      "type": "string",
+      "default": "inline"
+    },
+    "aspectRatio": {
+      "type": "string",
+      "default": "16:9"
+    },
+    "width": {
+      "type": "string",
+      "default": "100%"
+    },
+    "autoplay": {
+      "type": "boolean",
+      "default": false
+    },
+    "muted": {
+      "type": "boolean",
+      "default": true
+    },
+    "loop": {
+      "type": "boolean",
+      "default": false
+    },
+    "controls": {
+      "type": "boolean",
+      "default": true
+    },
+    "subtitles": {
+      "type": "boolean",
+      "default": true
+    },
+    "triggerLabel": {
+      "type": "string",
+      "default": ""
+    },
+    "triggerType": {
+      "type": "string",
+      "default": "button"
+    },
+    "triggerColor": {
+      "type": "string",
+      "default": ""
+    },
+    "theme": {
+      "type": "string",
+      "default": ""
+    },
+    "collectionSubtype": {
+      "type": "string",
+      "default": ""
+    },
+    "collectionLayout": {
+      "type": "string",
+      "default": ""
+    },
+    "autoPlayNext": {
+      "type": "boolean",
+      "default": true
+    },
+    "shuffle": {
+      "type": "boolean",
+      "default": false
+    },
+    "showPlaylist": {
+      "type": "boolean",
+      "default": true
+    },
+    "showWaveform": {
+      "type": "boolean",
+      "default": true
+    },
+    "enableSlideshow": {
+      "type": "boolean",
+      "default": true
+    },
+    "slideshowDuration": {
+      "type": "number",
+      "default": 5
+    },
+    "enableZoom": {
+      "type": "boolean",
+      "default": true
+    },
+    "enableDownload": {
+      "type": "boolean",
+      "default": false
+    },
+    "enableFullscreen": {
+      "type": "boolean",
+      "default": true
+    },
+    "widgetType": {
+      "type": "string",
+      "default": ""
+    },
+    "widgetItems": {
+      "type": "array",
+      "default": []
+    },
+    "widgetLayout": {
+      "type": "string",
+      "default": "grid"
+    },
+    "widgetColumns": {
+      "type": "number",
+      "default": 3
+    },
+    "widgetGap": {
+      "type": "number",
+      "default": 16
+    },
+    "widgetFormat": {
+      "type": "string",
+      "default": ""
+    },
+    "widgetRadius": {
+      "type": "number",
+      "default": 12
+    },
+    "widgetCaption": {
+      "type": "string",
+      "default": ""
+    },
+    "widgetShowTitles": {
+      "type": "boolean",
+      "default": true
+    },
+    "widgetShowDuration": {
+      "type": "boolean",
+      "default": true
+    },
+    "widgetShowDescription": {
+      "type": "boolean",
+      "default": true
+    },
+    "widgetAutoplay": {
+      "type": "boolean",
+      "default": false
+    },
+    "widgetInterval": {
+      "type": "number",
+      "default": 5
+    },
+    "widgetShowList": {
+      "type": "boolean",
+      "default": true
+    },
+    "widgetShowNumbers": {
+      "type": "boolean",
+      "default": true
+    },
+    "widgetAutoNext": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js"
+}

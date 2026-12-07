@@ -1,0 +1,1313 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Videas 0.1.0\n"
+"Report-Msgid-Bugs-To: https://videas.fr\n"
+"Last-Translator: Videas <dev@videas.fr>\n"
+"Language-Team: Videas <dev@videas.fr>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-08-25T07:36:03+00:00\n"
+"PO-Revision-Date: 2026-08-25T07:36:03+00:00\n"
+"Language: fr_FR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: videas\n"
+
+#. Plugin Name of the plugin
+#. Author of the plugin
+#: videas.php
+#: includes/class-videas-settings.php:450
+#: includes/class-videas-settings.php:451
+#: includes/views/settings-page.php:52
+#: src/edit.js:1944
+msgid "Videas"
+msgstr ""
+
+#. Description of the plugin
+#: videas.php
+msgid "Embed your Videas media (video, audio, PDF, image collections) with the Videas player, right from the editor."
+msgstr "Intégrez vos médias Videas (vidéo, audio, PDF, collections d’images) avec le player Videas, directement depuis l’éditeur."
+
+#: includes/class-videas-api-client.php:106
+msgid "Not connected to Videas. Connect your account in the settings."
+msgstr "Aucune connexion à Videas. Connectez votre compte dans les réglages."
+
+#: includes/class-videas-rest-proxy.php:277
+msgid "Missing workspace."
+msgstr "Espace de travail manquant."
+
+#: src/components/MediaBrowser.js:419
+#: src/upload.js:47
+msgid "Upload failed."
+msgstr "Échec du téléversement."
+
+#: includes/class-videas-rest-proxy.php:354
+msgid "The Videas service is unavailable."
+msgstr "Service Videas indisponible."
+
+#: includes/class-videas-settings.php:495
+#: includes/class-videas-settings.php:581
+#: includes/class-videas-settings.php:769
+msgid "Unauthorized action."
+msgstr "Action non autorisée."
+
+#: includes/views/settings-page.php:19
+msgid "Videas account connected successfully."
+msgstr "Compte Videas connecté avec succès."
+
+#: includes/views/settings-page.php:21
+msgid "Settings saved."
+msgstr "Réglages enregistrés."
+
+#: includes/views/settings-page.php:22
+msgid "Account disconnected."
+msgstr "Compte déconnecté."
+
+#: includes/views/settings-page.php:25
+msgid "Security check failed (state mismatch). Please try again."
+msgstr "Échec de la vérification de sécurité (state). Réessayez."
+
+#: includes/views/settings-page.php:70
+msgid "Connected"
+msgstr "Connecté"
+
+#: includes/views/settings-page.php:76
+msgid "Not connected"
+msgstr "Non connecté"
+
+#: includes/views/settings-page.php:315
+msgid "Videas account"
+msgstr "Compte Videas"
+
+#: includes/views/settings-page.php:340
+msgid "Videas access key"
+msgstr "Clé d’accès Videas"
+
+#: includes/views/settings-page.php:346
+msgid "Stored encrypted, on the server."
+msgstr "Stockée chiffrée, côté serveur."
+
+#: includes/views/settings-page.php:104
+msgid "Connect with Videas"
+msgstr "Se connecter à Videas"
+
+#: includes/views/settings-page.php:268
+#: src/edit.js:1470
+msgid "Display"
+msgstr "Affichage"
+
+#: src/edit.js:1476
+msgid "Inline"
+msgstr "Intégré"
+
+#: src/edit.js:1477
+msgid "Popover"
+msgstr "Fenêtre"
+
+#: includes/views/settings-page.php:289
+#: src/edit.js:1913
+msgid "Autoplay"
+msgstr "Lecture automatique"
+
+#: includes/views/settings-page.php:170
+#: includes/views/settings-page.php:305
+msgid "Save changes"
+msgstr "Enregistrer"
+
+#: src/components/MediaBrowser.js:30
+msgid "All"
+msgstr "Tout"
+
+#: src/components/MediaBrowser.js:31
+#: src/edit.js:87
+msgid "Videos"
+msgstr "Vidéos"
+
+#: includes/class-videas-render.php:510
+#: includes/views/settings-page.php:130
+#: src/components/MediaBrowser.js:32
+#: src/components/MediaBrowser.js:49
+#: src/edit.js:88
+#: src/edit.js:722
+#: src/edit.js:954
+msgid "Audio"
+msgstr "Audio"
+
+#: includes/views/settings-page.php:131
+#: src/components/MediaBrowser.js:33
+#: src/edit.js:89
+msgid "Images"
+msgstr "Images"
+
+#: src/components/MediaBrowser.js:34
+msgid "PDF and documents"
+msgstr "PDF / docs"
+
+#: src/components/MediaBrowser.js:35
+msgid "Collections"
+msgstr "Collections"
+
+#: includes/views/settings-page.php:129
+#: src/components/MediaBrowser.js:48
+#: src/edit.js:953
+msgid "Video"
+msgstr "Vidéo"
+
+#: src/components/MediaBrowser.js:50
+#: src/edit.js:955
+msgid "Image"
+msgstr "Image"
+
+#: src/components/MediaBrowser.js:51
+#: src/edit.js:956
+msgid "Document"
+msgstr "Document"
+
+#: src/components/MediaBrowser.js:52
+#: src/edit.js:957
+#: src/edit.js:1551
+msgid "Collection"
+msgstr "Collection"
+
+#: src/components/MediaBrowser.js:96
+msgid "Processing"
+msgstr "En traitement"
+
+#: src/components/MediaBrowser.js:102
+msgid "Error"
+msgstr "Erreur"
+
+#: src/components/MediaBrowser.js:358
+msgid "Could not load the media library. Check the connection in the Videas settings."
+msgstr "Impossible de charger la médiathèque. Vérifiez la connexion dans les réglages Videas."
+
+#: src/components/MediaBrowser.js:400
+msgid "No workspace available for the upload."
+msgstr "Aucun espace de travail disponible pour le téléversement."
+
+#: src/components/MediaBrowser.js:453
+msgid "Choose Videas media"
+msgstr "Choisir un média Videas"
+
+#: src/components/MediaBrowser.js:469
+msgid "All media"
+msgstr "Tous les médias"
+
+#: src/components/MediaBrowser.js:524
+msgid "Uploading…"
+msgstr "Téléversement…"
+
+#: src/components/MediaBrowser.js:524
+msgid "Upload"
+msgstr "Téléverser"
+
+#: src/components/MediaBrowser.js:538
+msgid "Search…"
+msgstr "Rechercher…"
+
+#: src/components/MediaBrowser.js:620
+msgid "No media found."
+msgstr "Aucun média trouvé."
+
+#: src/components/MediaBrowser.js:626
+msgid "Load more"
+msgstr "Charger plus"
+
+#: src/components/MediaBrowser.js:665
+msgid "Select a media item item"
+msgstr "Sélectionnez un média"
+
+#. translators: 1: number of media loaded, 2: total number of media.
+#: src/components/MediaBrowser.js:673
+#, js-format
+msgid "%1$d of %2$d"
+msgstr "%1$d sur %2$d"
+
+#: src/components/MediaBrowser.js:678
+#: src/edit.js:1970
+msgid "Cancel"
+msgstr "Annuler"
+
+#: src/components/MediaBrowser.js:689
+msgid "Insert media"
+msgstr "Insérer le média"
+
+#: src/edit.js:1094
+#: src/edit.js:1444
+msgid "Media"
+msgstr "Média"
+
+#: src/edit.js:978
+#: src/edit.js:1244
+msgid "Could not load the player for this media."
+msgstr "Impossible de récupérer le player de ce média."
+
+#: src/edit.js:1434
+msgid "Replace media"
+msgstr "Remplacer le média"
+
+#: src/edit.js:1456
+msgid "Replace"
+msgstr "Remplacer"
+
+#: src/edit.js:1460
+msgid "Open in Videas"
+msgstr "Ouvrir dans Videas"
+
+#: src/edit.js:1473
+msgid "Mode"
+msgstr "Mode"
+
+#: src/edit.js:1520
+msgid "Button label"
+msgstr "Libellé du bouton"
+
+#: src/edit.js:1523
+msgid "Watch the video"
+msgstr "Regarder la vidéo"
+
+#: src/edit.js:1531
+msgid "Aspect ratio"
+msgstr "Format"
+
+#: src/edit.js:1541
+msgid "Width"
+msgstr "Largeur"
+
+#: src/edit.js:1544
+msgid "For example 100% or 640px."
+msgstr "Ex. 100% ou 640px."
+
+#: src/edit.js:1911
+msgid "Playback"
+msgstr "Lecture"
+
+#: src/edit.js:1916
+msgid "Start muted"
+msgstr "Démarrer en sourdine"
+
+#: src/edit.js:1919
+msgid "Loop playback"
+msgstr "Lecture en boucle"
+
+#: src/edit.js:1922
+msgid "Show controls"
+msgstr "Afficher les contrôles"
+
+#: src/edit.js:1925
+msgid "Captions on by default"
+msgstr "Sous-titres par défaut"
+
+#: src/edit.js:1932
+msgid "Access: if the embed is restricted to specific domains, allow this domain in your Videas embed settings."
+msgstr "Accès : si l’embed est restreint à un domaine, autorisez le domaine de ce site dans les réglages d’embed Videas."
+
+#: src/edit.js:1985
+msgid "Choose a media item item"
+msgstr "Choisir un média"
+
+#: src/edit.js:2033
+msgid "Watch"
+msgstr "Regarder"
+
+#: src/block.json
+msgctxt "block description"
+msgid "Embed Videas media (video, audio, PDF, image collection) with the Videas player."
+msgstr "Intégrez un média Videas (vidéo, audio, PDF, collection d’images) avec le player Videas."
+
+#: src/block.json
+msgctxt "block keyword"
+msgid "videas"
+msgstr "videas"
+
+#: src/block.json
+msgctxt "block keyword"
+msgid "video"
+msgstr "vidéo"
+
+#: src/block.json
+msgctxt "block keyword"
+msgid "audio"
+msgstr "audio"
+
+#: src/block.json
+msgctxt "block keyword"
+msgid "pdf"
+msgstr "pdf"
+
+#: src/block.json
+msgctxt "block keyword"
+msgid "embed"
+msgstr "intégration"
+
+#: src/block.json
+msgctxt "block title"
+msgid "Videas"
+msgstr ""
+
+#: includes/views/home/language.php:15
+msgid "Plugin language"
+msgstr "Langue du plugin"
+
+#: includes/views/home/language.php:17
+msgid "Same as the site"
+msgstr "Comme le site"
+
+#: includes/views/home/language.php:23
+msgid "Applies to this page and to the Videas block in the editor. The rest of the admin keeps the site language."
+msgstr "S’applique à cette page et au bloc Videas dans l’éditeur. Le reste de l’administration garde la langue du site."
+
+#: src/edit.js:74
+msgid "Videas violet"
+msgstr "Violet Videas"
+
+#: src/edit.js:75
+msgid "Deep violet"
+msgstr "Violet profond"
+
+#: src/edit.js:76
+msgid "Ink"
+msgstr "Encre"
+
+#: src/edit.js:77
+msgid "Teal"
+msgstr "Turquoise"
+
+#: src/edit.js:78
+msgid "Coral"
+msgstr "Corail"
+
+#: src/edit.js:1486
+msgid "Trigger"
+msgstr "Déclencheur"
+
+#: src/edit.js:1489
+msgid "Button"
+msgstr "Bouton"
+
+#: src/edit.js:1492
+msgid "Thumbnail"
+msgstr "Miniature"
+
+#: src/edit.js:1497
+msgid "What visitors click to open the player."
+msgstr "Ce sur quoi les visiteurs cliquent pour ouvrir le lecteur."
+
+#: src/edit.js:397
+msgid "Drawer"
+msgstr "Tiroir"
+
+#: src/edit.js:398
+msgid "The list opens over the player, from the control bar."
+msgstr "La liste s’ouvre par-dessus le lecteur, depuis la barre de contrôle."
+
+#: src/edit.js:403
+msgid "Bottom bar"
+msgstr "Barre en bas"
+
+#: src/edit.js:404
+msgid "A strip of items under the player."
+msgstr "Une bande d’éléments sous le lecteur."
+
+#: src/edit.js:414
+msgid "Sidebar"
+msgstr "Barre latérale"
+
+#: src/edit.js:415
+msgid "A list of items beside the player."
+msgstr "Une liste d’éléments à côté du lecteur."
+
+#: src/edit.js:427
+msgid "Full"
+msgstr "Complet"
+
+#: src/edit.js:438
+msgid "Track list, no waveform."
+msgstr "Liste des pistes, sans forme d’onde."
+
+#: src/edit.js:455
+#: src/edit.js:1614
+msgid "Slideshow"
+msgstr "Diaporama"
+
+#: src/edit.js:456
+msgid "Advances on its own."
+msgstr "Défile tout seul."
+
+#: src/edit.js:466
+msgid "Gallery"
+msgstr "Galerie"
+
+#: src/edit.js:1556
+#: src/edit.js:1722
+msgid "Layout"
+msgstr "Disposition"
+
+#: src/edit.js:1581
+msgid "Play the next item automatically"
+msgstr "Enchaîner automatiquement"
+
+#: src/edit.js:1589
+msgid "Shuffle the order"
+msgstr "Lecture aléatoire"
+
+#: src/edit.js:1598
+msgid "Show the playlist"
+msgstr "Afficher la liste de lecture"
+
+#: src/edit.js:1604
+msgid "Show the waveform"
+msgstr "Afficher la forme d’onde"
+
+#: src/edit.js:1621
+msgid "Seconds per image"
+msgstr "Secondes par image"
+
+#: src/edit.js:1630
+msgid "Allow zooming"
+msgstr "Autoriser le zoom"
+
+#: src/edit.js:1639
+msgid "Allow downloading"
+msgstr "Autoriser le téléchargement"
+
+#: src/edit.js:1646
+msgid "Allow fullscreen"
+msgstr "Autoriser le plein écran"
+
+#: src/edit.js:1694
+#: src/edit.js:1864
+msgid "Style"
+msgstr "Style"
+
+#: src/edit.js:1869
+msgid "Theme"
+msgstr "Thème"
+
+#: src/edit.js:1870
+msgid "The default depends on the media type: dark for video, colourful for audio."
+msgstr "Le défaut dépend du type de média : sombre pour la vidéo, coloré pour l’audio."
+
+#: src/edit.js:1895
+msgid "Accent colour"
+msgstr "Couleur d’accent"
+
+#: src/edit.js:1896
+msgid "Player accent, and the popover trigger. Leave empty for the Videas default."
+msgstr "Accent du lecteur, et déclencheur en mode fenêtre. Laisser vide pour la couleur Videas par défaut."
+
+#: src/components/MediaBrowser.js:40
+msgid "Video collection"
+msgstr "Collection de vidéos"
+
+#: src/components/MediaBrowser.js:41
+msgid "Audio collection"
+msgstr "Collection d’audios"
+
+#: src/components/MediaBrowser.js:42
+msgid "Image collection"
+msgstr "Collection d’images"
+
+#: src/components/MediaBrowser.js:43
+msgid "Document collection"
+msgstr "Collection de documents"
+
+#. translators: %d: number of media in the collection.
+#: src/components/MediaBrowser.js:81
+#, js-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d élément"
+msgstr[1] "%d éléments"
+
+#: src/edit.js:428
+msgid "Waveform and track list."
+msgstr "Forme d’onde et liste des pistes."
+
+#: src/edit.js:437
+msgid "Track list"
+msgstr "Liste des pistes"
+
+#: src/edit.js:447
+msgid "Compact"
+msgstr "Compact"
+
+#: src/edit.js:448
+msgid "Controls only, no list."
+msgstr "Contrôles seuls, sans liste."
+
+#: src/edit.js:467
+msgid "The visitor moves through the images."
+msgstr "Le visiteur navigue dans les images."
+
+#: src/edit.js:331
+msgid "Default"
+msgstr "Défaut"
+
+#: src/edit.js:332
+msgid "Light"
+msgstr "Clair"
+
+#: src/edit.js:333
+msgid "Dark"
+msgstr "Sombre"
+
+#: src/edit.js:334
+msgid "Colourful"
+msgstr "Coloré"
+
+#. translators: %d: number of selected media.
+#: src/components/MediaBrowser.js:650
+#, js-format
+msgid "%d media selected"
+msgid_plural "%d media selected"
+msgstr[0] "%d média sélectionné"
+msgstr[1] "%d médias sélectionnés"
+
+#: src/components/MediaBrowser.js:664
+msgid "Pick the media for your widget"
+msgstr "Choisissez les médias de votre widget"
+
+#: src/components/MediaBrowser.js:687
+msgid "Create the widget"
+msgstr "Créer le widget"
+
+#: src/edit.js:95
+msgid "Grid"
+msgstr "Grille"
+
+#: src/edit.js:96
+msgid "Media laid out in rows and columns."
+msgstr "Médias disposés en lignes et colonnes."
+
+#: src/edit.js:106
+msgid "Carousel"
+msgstr "Carrousel"
+
+#: src/edit.js:107
+msgid "A single row the visitor scrolls sideways."
+msgstr "Une seule rangée que le visiteur fait défiler."
+
+#: src/edit.js:164
+msgid "List"
+msgstr "Liste"
+
+#: src/edit.js:165
+msgid "One media per row, thumbnail on the left."
+msgstr "Un média par ligne, vignette à gauche."
+
+#: src/edit.js:1180
+msgid "None of the selected media could be prepared."
+msgstr "Aucun des médias sélectionnés n’a pu être préparé."
+
+#. translators: %d: number of media that could not be added.
+#: src/edit.js:1202
+#, js-format
+msgid "%d media could not be added."
+msgid_plural "%d media could not be added."
+msgstr[0] "%d média n’a pas pu être ajouté."
+msgstr[1] "%d médias n’ont pas pu être ajoutés."
+
+#: src/edit.js:1655
+msgid "Widget"
+msgstr "Widget"
+
+#: src/edit.js:1746
+msgid "Columns"
+msgstr "Colonnes"
+
+#: src/edit.js:1754
+msgid "One column below 600px, whatever the setting."
+msgstr "Une seule colonne sous 600 px, quel que soit le réglage."
+
+#: src/edit.js:1760
+msgid "Spacing"
+msgstr "Espacement"
+
+#: src/edit.js:1674
+#: src/edit.js:1823
+msgid "Show durations"
+msgstr "Afficher les durées"
+
+#. translators: %d: number of media in the widget.
+#: src/edit.js:1847
+#, js-format
+msgid "%d media in this widget."
+msgid_plural "%d media in this widget."
+msgstr[0] "%d média dans ce widget."
+msgstr[1] "%d médias dans ce widget."
+
+#: src/edit.js:1858
+msgid "Change the selection"
+msgstr "Modifier la sélection"
+
+#: src/edit.js:1948
+msgid "Which kind of media should the widget hold?"
+msgstr "Quel type de médias pour ce widget ?"
+
+#: src/edit.js:1949
+msgid "Insert one media, or build a widget from several."
+msgstr "Insérez un média, ou composez un widget à partir de plusieurs."
+
+#: src/edit.js:1992
+msgid "Create a widget"
+msgstr "Créer un widget"
+
+#: includes/class-videas-render.php:1397
+msgid "Previous"
+msgstr "Précédent"
+
+#: includes/class-videas-render.php:1399
+msgid "Next"
+msgstr "Suivant"
+
+#: src/edit.js:116
+msgid "Slider"
+msgstr "Diaporama"
+
+#: src/edit.js:1788
+msgid "Advance on its own"
+msgstr "Défiler tout seul"
+
+#: src/edit.js:1791
+msgid "Stops as soon as the visitor interacts."
+msgstr "S’arrête dès que le visiteur intervient."
+
+#: src/edit.js:1796
+msgid "Seconds per media"
+msgstr "Secondes par média"
+
+#: src/edit.js:1659
+msgid "Show the track list"
+msgstr "Afficher la liste des pistes"
+
+#: src/edit.js:1662
+msgid "It replaces the list inside the player."
+msgstr "Elle remplace la liste interne du lecteur."
+
+#: src/edit.js:1667
+msgid "Number the tracks"
+msgstr "Numéroter les pistes"
+
+#: src/edit.js:1680
+msgid "Play the next track automatically"
+msgstr "Enchaîner sur la piste suivante"
+
+#: src/edit.js:1686
+msgid "Cover, waveform and controls come from the Videas player. The card adds the track list around it."
+msgstr "Pochette, forme d’onde et contrôles viennent du lecteur Videas. La carte ajoute la liste des pistes autour."
+
+#: src/edit.js:1930
+msgid "Access"
+msgstr "Accès"
+
+#: includes/class-videas-rest-proxy.php:280
+msgid "The file is empty."
+msgstr "Le fichier est vide."
+
+#: includes/views/settings-page.php:26
+msgid "The connection was declined on Videas."
+msgstr "La connexion a été refusée sur Videas."
+
+#: src/components/MediaBrowser.js:44
+msgid "Mixed collection"
+msgstr "Collection mixte"
+
+#: src/components/MediaBrowser.js:99
+msgid "Awaiting credit"
+msgstr "En attente de crédit"
+
+#. translators: %d: percentage of the file sent.
+#: src/components/MediaBrowser.js:564
+#, js-format
+msgid "Upload in progress… %d%%"
+msgstr "Envoi en cours… %d %%"
+
+#: src/edit.js:981
+msgid "This media’s embed is turned off on Videas."
+msgstr "L’intégration de ce média est désactivée sur Videas."
+
+#: includes/class-videas-plugin.php:111
+msgid "Suggested text:"
+msgstr "Texte suggéré :"
+
+#. translators: %s: the address the Videas player loads from, e.g. https://app.videas.com
+#: includes/class-videas-plugin.php:114
+#, php-format
+msgid "Videos, audio and documents on this site are hosted by Videas and played through the Videas player, loaded from %s. When you view a page that contains such media, your browser connects to Videas, which receives your IP address, your browser user agent and the address of the page."
+msgstr "Les vidéos, audios et documents de ce site sont hébergés par Videas et lus avec le lecteur Videas, chargé depuis %s. Lorsque vous consultez une page qui contient l’un de ces médias, votre navigateur se connecte à Videas, qui reçoit votre adresse IP, l’identifiant de votre navigateur (user agent) et l’adresse de la page."
+
+#: includes/class-videas-plugin.php:119
+msgid "While a media item plays, the player sends Videas playback statistics (time watched, pauses, end of playback), tied to a random identifier stored in your browser's local storage. The player also stores your subtitle and transcript text size there. It sets no cookie. Videas uses this data to measure the audience of the media for this site and to resume playback where you left off."
+msgstr "Pendant la lecture d’un média, le lecteur envoie à Videas des statistiques de lecture (temps regardé, pauses, fin de lecture), liées à un identifiant aléatoire conservé dans le stockage local de votre navigateur. Le lecteur y conserve aussi la taille de texte choisie pour les sous-titres et la transcription. Il ne dépose aucun cookie. Videas utilise ces données pour mesurer l’audience des médias de ce site et pour reprendre la lecture là où vous l’aviez laissée."
+
+#. translators: %s: link to the Videas privacy policy
+#: includes/class-videas-plugin.php:124
+#, php-format
+msgid "For more information, see the Videas privacy policy: %s."
+msgstr "Pour en savoir plus, consultez la politique de confidentialité de Videas : %s."
+
+#: includes/class-videas-plugin.php:109
+msgid "Pages that contain a Videas block or shortcode load the Videas player. Adapt the suggested text below to how you use Videas on your site."
+msgstr "Les pages qui contiennent un bloc ou un shortcode Videas chargent le lecteur Videas. Adaptez le texte suggéré ci-dessous à votre usage de Videas sur ce site."
+
+#: includes/views/settings-page.php:24
+msgid "Could not reach the Videas API. Please try again later."
+msgstr "Impossible de joindre l’API Videas. Réessayez plus tard."
+
+#: includes/views/settings-page.php:27
+msgid "Connecting to Videas failed. Please try again."
+msgstr "La connexion à Videas a échoué. Veuillez réessayer."
+
+#: includes/views/settings-page.php:28
+msgid "Videas only connects a site whose administration is served over HTTPS (plain HTTP is accepted on localhost alone). If a proxy terminates HTTPS in front of this site, define FORCE_SSL_ADMIN in wp-config.php."
+msgstr "Videas ne connecte qu’un site dont l’administration est servie en HTTPS (le HTTP simple n’est accepté que sur localhost). Si un proxy termine le HTTPS devant ce site, définissez FORCE_SSL_ADMIN dans wp-config.php."
+
+#: includes/views/settings-page.php:29
+msgid "Videas refused the connection code: it may have expired or already been used. Please connect again."
+msgstr "Videas a refusé le code de connexion : il a peut-être expiré ou déjà été utilisé. Relancez la connexion."
+
+#: includes/views/settings-page.php:30
+msgid "Videas does not offer connecting a site at the moment. Please try again later, or contact Videas support."
+msgstr "Videas ne propose pas la connexion d’un site pour le moment. Réessayez plus tard, ou contactez le support Videas."
+
+#: includes/views/settings-page.php:31
+msgid "Too many connection attempts. Please wait a while, then connect again."
+msgstr "Trop de tentatives de connexion. Patientez un moment, puis relancez la connexion."
+
+#: includes/views/settings-page.php:32
+msgid "Could not reach Videas to complete the connection. Check that this server can make outgoing HTTPS requests, then connect again."
+msgstr "Impossible de joindre Videas pour finaliser la connexion. Vérifiez que ce serveur peut effectuer des requêtes HTTPS sortantes, puis relancez la connexion."
+
+#: includes/views/settings-page.php:33
+msgid "Videas is still answering the connection request. Reload this page in a few seconds."
+msgstr "Videas n’a pas encore répondu à la demande de connexion. Rechargez cette page dans quelques secondes."
+
+#. translators: %s: the permission's key, assets.library.read.
+#: includes/class-videas-settings.php:329
+#: src/permissions.js:44
+#, php-format,js-format
+msgid "This site’s Videas connection does not allow browsing the media library (%s). An administrator can grant it: disconnect in the Videas settings, then connect again and keep that permission checked."
+msgstr "La connexion de ce site à Videas ne permet pas de parcourir la médiathèque (%s). Un administrateur peut l’accorder : se déconnecter dans les réglages Videas, puis se reconnecter en laissant cette permission cochée."
+
+#. translators: %s: the permission's key, assets.library.embed.
+#: includes/class-videas-settings.php:333
+#: src/permissions.js:50
+#, php-format,js-format
+msgid "This site’s Videas connection does not allow inserting media (%s). An administrator can grant it: disconnect in the Videas settings, then connect again and keep that permission checked."
+msgstr "La connexion de ce site à Videas ne permet pas d’insérer des médias (%s). Un administrateur peut l’accorder : se déconnecter dans les réglages Videas, puis se reconnecter en laissant cette permission cochée."
+
+#. translators: %s: the permission's key, assets.library.upload.
+#: includes/class-videas-settings.php:337
+#: src/permissions.js:56
+#, php-format,js-format
+msgid "This site’s Videas connection does not allow uploading media (%s). An administrator can grant it: disconnect in the Videas settings, then connect again and keep that permission checked."
+msgstr "La connexion de ce site à Videas ne permet pas de téléverser des médias (%s). Un administrateur peut l’accorder : se déconnecter dans les réglages Videas, puis se reconnecter en laissant cette permission cochée."
+
+#: includes/views/settings-page.php:23
+msgid "Videas refused this site’s key (401); it may have been revoked. Disconnect, then connect again."
+msgstr "Videas a refusé la clé de ce site (401) ; elle a peut-être été révoquée. Déconnectez-vous, puis reconnectez-vous."
+
+#: src/upload.js:56
+msgid "Upload failed: the file could not be sent to Videas. Check the connection, then try again."
+msgstr "Échec du téléversement : le fichier n’a pas pu être envoyé à Videas. Vérifiez la connexion, puis réessayez."
+
+#: includes/class-videas-render.php:1025
+#: src/edit.js:53
+msgid "Listen"
+msgstr "Écouter"
+
+#: includes/class-videas-render.php:423
+#: includes/class-videas-render.php:1028
+#: src/edit.js:56
+msgid "Open the document"
+msgstr "Ouvrir le document"
+
+#: includes/class-videas-render.php:429
+#: includes/class-videas-render.php:1033
+#: src/edit.js:59
+msgid "View the images"
+msgstr "Voir les images"
+
+#: src/edit.js:1498
+msgid "This media has no thumbnail on Videas: visitors open it with a button."
+msgstr "Ce média n’a pas de miniature sur Videas : les visiteurs l’ouvrent avec un bouton."
+
+#. translators: %d: number of tracks in an audio collection.
+#: includes/class-videas-render.php:515
+#: src/edit.js:717
+#, php-format,js-format
+msgid "%d track"
+msgid_plural "%d tracks"
+msgstr[0] "%d piste"
+msgstr[1] "%d pistes"
+
+#: src/edit.js:1491
+msgid "Card"
+msgstr "Carte"
+
+#: includes/class-videas-render.php:510
+#: src/edit.js:711
+msgctxt "audio card meta"
+msgid "Audio collection"
+msgstr "Collection audio"
+
+#: includes/class-videas-render.php:417
+#: includes/class-videas-render.php:1271
+msgid "Play the video"
+msgstr "Lire la vidéo"
+
+#. translators: %s: the media's title.
+#: includes/class-videas-render.php:422
+#, php-format
+msgid "Open %s"
+msgstr "Ouvrir %s"
+
+#. translators: %s: the media's title.
+#: includes/class-videas-render.php:428
+#, php-format
+msgid "View %s"
+msgstr "Voir %s"
+
+#. translators: %s: the media's title.
+#. translators: %s: the video's title.
+#: includes/class-videas-render.php:432
+#: includes/class-videas-render.php:1270
+#, php-format
+msgid "Play %s"
+msgstr "Lire %s"
+
+#. translators: %s: the image's title.
+#: includes/class-videas-render.php:1265
+#, php-format
+msgid "Enlarge %s"
+msgstr "Agrandir %s"
+
+#: includes/class-videas-render.php:1266
+msgid "Enlarge the image"
+msgstr "Agrandir l’image"
+
+#: src/edit.js:180
+msgid "Original"
+msgstr "Original"
+
+#: src/edit.js:183
+msgid "Below"
+msgstr "Dessous"
+
+#: src/edit.js:184
+msgid "Overlaid on hover"
+msgstr "Superposée au survol"
+
+#: src/edit.js:185
+msgid "Always overlaid"
+msgstr "Toujours superposée"
+
+#: src/edit.js:186
+msgid "None"
+msgstr "Aucune"
+
+#: src/edit.js:1505
+msgid "Show the title on the thumbnail"
+msgstr "Afficher le titre sur la miniature"
+
+#: src/edit.js:1511
+msgid "Show the duration on the thumbnail"
+msgstr "Afficher la durée sur la miniature"
+
+#: src/edit.js:1531
+msgid "Player ratio"
+msgstr "Format du lecteur"
+
+#: src/edit.js:1535
+msgid "The shape of the player that opens. The tiles take the thumbnail format."
+msgstr "La forme du lecteur qui s’ouvre. Les vignettes suivent le format des miniatures."
+
+#: src/edit.js:1769
+msgid "Thumbnail format"
+msgstr "Format des miniatures"
+
+#: src/edit.js:1773
+msgid "Each picture keeps its own shape."
+msgstr "Chaque image garde sa propre forme."
+
+#: src/edit.js:1778
+msgid "Corner radius"
+msgstr "Arrondi des angles"
+
+#: src/edit.js:1807
+msgid "Caption"
+msgstr "Légende"
+
+#: src/edit.js:1819
+msgid "The media’s title, as written on Videas."
+msgstr "Le titre du média, tel qu’écrit sur Videas."
+
+#: src/edit.js:1830
+msgid "Show descriptions"
+msgstr "Afficher les descriptions"
+
+#: src/edit.js:1833
+msgid "The description written on Videas, on two lines at most."
+msgstr "La description écrite sur Videas, sur deux lignes au plus."
+
+#: src/edit.js:117
+msgid "One media at a time, with arrows and a progress bar."
+msgstr "Un média à la fois, avec des flèches et une barre de progression."
+
+#: includes/class-videas-render.php:1167
+msgid "Image viewer"
+msgstr "Visionneuse d’images"
+
+#: includes/class-videas-render.php:1168
+msgid "Close"
+msgstr "Fermer"
+
+#: includes/class-videas-render.php:1169
+msgid "Previous image"
+msgstr "Image précédente"
+
+#: includes/class-videas-render.php:1170
+msgid "Next image"
+msgstr "Image suivante"
+
+#: includes/class-videas-render.php:1171
+msgid "Full screen"
+msgstr "Plein écran"
+
+#. translators: 1: the image's position, 2: the number of images.
+#: includes/class-videas-render.php:1173
+#, php-format
+msgid "%1$d / %2$d"
+msgstr "%1$d / %2$d"
+
+#. translators: %d: an image's position in the gallery.
+#: includes/class-videas-render.php:1175
+#, php-format
+msgid "Show image %d"
+msgstr "Afficher l’image %d"
+
+#: src/edit.js:126
+msgid "Mosaic"
+msgstr "Mosaïque"
+
+#: src/edit.js:127
+msgid "Columns of pictures, each in its own format."
+msgstr "Des colonnes d’images, chacune dans son propre format."
+
+#: src/edit.js:139
+msgid "Justified"
+msgstr "Justifiée"
+
+#: src/edit.js:140
+msgid "Rows of equal height that fill the width."
+msgstr "Des rangées de même hauteur qui remplissent la largeur."
+
+#: src/edit.js:152
+msgid "Featured"
+msgstr "À la une"
+
+#: src/edit.js:153
+msgid "The first media large, with its description; the others beside it."
+msgstr "Le premier média en grand, avec sa description ; les autres à côté."
+
+#: src/edit.js:195
+msgid "Minimal"
+msgstr "Minimal"
+
+#: src/edit.js:196
+msgid "A grid, slightly rounded corners, the titles below."
+msgstr "Une grille, des angles légèrement arrondis, les titres dessous."
+
+#: src/edit.js:207
+msgid "Catalogue"
+msgstr "Catalogue"
+
+#: src/edit.js:208
+msgid "A grid, the titles over the pictures, the durations shown."
+msgstr "Une grille, les titres sur les images, les durées affichées."
+
+#: src/edit.js:219
+msgid "Photo gallery"
+msgstr "Galerie photo"
+
+#: src/edit.js:220
+msgid "A justified gallery, close together, with no captions."
+msgstr "Une galerie justifiée, serrée, sans légende."
+
+#: src/edit.js:232
+msgid "Cinema"
+msgstr "Cinéma"
+
+#: src/edit.js:233
+msgid "The first media featured, on a dark background."
+msgstr "Le premier média à la une, sur fond sombre."
+
+#: src/edit.js:1697
+msgid "Sets several options at once; each stays editable."
+msgstr "Règle plusieurs options d’un coup ; chacune reste modifiable."
+
+#: src/edit.js:1841
+msgid "A click on a picture opens it in a viewer, with the others beside it."
+msgstr "Un clic sur une image l’ouvre dans une visionneuse, avec les autres à côté."
+
+#: src/edit.js:1753
+msgid "Two columns below 600px, whatever the setting."
+msgstr "Deux colonnes sous 600 px, quel que soit le réglage."
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: videas.php
+msgid "https://videas.com"
+msgstr ""
+
+#: includes/views/home/block-preview.php:25
+msgid "Videas block"
+msgstr "Bloc Videas"
+
+#: includes/views/home/steps.php:14
+msgid "Add the Videas block"
+msgstr "Ajoutez le bloc Videas"
+
+#. translators: 1: the editor's « + » button, 2: the slash command, /videas.
+#: includes/views/home/steps.php:17
+#, php-format
+msgid "In the editor, click %1$s or type %2$s."
+msgstr "Dans l’éditeur, cliquez sur %1$s ou tapez %2$s."
+
+#: includes/views/home/steps.php:24
+msgid "Your library opens: a media item, a collection or a widget."
+msgstr "Votre bibliothèque s’ouvre : un média, une collection ou un widget."
+
+#: includes/views/home/steps.php:27
+msgid "Adjust the display"
+msgstr "Réglez l’affichage"
+
+#: includes/views/home/steps.php:28
+msgid "In the page or in a window, format, colour: everything is set in the sidebar."
+msgstr "Dans la page ou en fenêtre, format, couleur : tout se règle dans la colonne de droite."
+
+#: includes/views/settings-page.php:20
+msgid "Videas account connected, without some of the permissions the plugin uses: see the account line at the bottom of this page."
+msgstr "Compte Videas connecté, sans certaines des permissions qu’utilise le plugin : voyez la ligne du compte en bas de cette page."
+
+#: includes/views/settings-page.php:45
+msgid "(new tab)"
+msgstr "(nouvel onglet)"
+
+#: includes/views/settings-page.php:54
+msgid "Your Videas videos, audio, images and PDFs in your pages, in one click."
+msgstr "Vos vidéos, audios, images et PDF Videas dans vos pages, en un clic."
+
+#. translators: %s: the Videas organization the site is connected to.
+#: includes/views/settings-page.php:66
+#, php-format
+msgid "Connected to %s"
+msgstr "Connecté à %s"
+
+#: includes/views/settings-page.php:79
+#: includes/views/settings-page.php:212
+msgid "Plugin guide"
+msgstr "Guide du plugin"
+
+#: includes/views/settings-page.php:97
+msgid "Insert your Videas media into WordPress, without copying any code"
+msgstr "Insérez vos médias Videas dans WordPress, sans copier de code"
+
+#: includes/views/settings-page.php:98
+msgid "Connect your account once. Then the Videas block opens your library in the editor: you choose, and it is online. Your media stay hosted and protected by Videas."
+msgstr "Reliez votre compte une fois. Ensuite, le bloc Videas ouvre votre bibliothèque dans l’éditeur : vous choisissez, c’est en ligne. Vos médias restent hébergés et protégés chez Videas."
+
+#: includes/views/settings-page.php:108
+msgid "No account yet?"
+msgstr "Pas encore de compte ?"
+
+#: includes/views/settings-page.php:109
+msgid "Try Videas"
+msgstr "Essayer Videas"
+
+#: includes/views/settings-page.php:111
+msgid "Read the guide"
+msgstr "Lire le guide"
+
+#: includes/views/settings-page.php:115
+msgid "No key to copy"
+msgstr "Aucune clé à copier"
+
+#: includes/views/settings-page.php:116
+msgid "Access limited to this site"
+msgstr "Accès limité à ce site"
+
+#: includes/views/settings-page.php:117
+msgid "Revocable at any time"
+msgstr "Révocable à tout moment"
+
+#: includes/views/settings-page.php:124
+msgid "What you can embed"
+msgstr "Ce que vous pouvez intégrer"
+
+#: includes/views/settings-page.php:129
+msgid "A fast player, without ads"
+msgstr "Lecteur rapide, sans publicité"
+
+#: includes/views/settings-page.php:130
+msgid "Waveform, playlist"
+msgstr "Forme d’onde, playlist"
+
+#: includes/views/settings-page.php:131
+msgid "Gallery and viewer"
+msgstr "Galerie et visionneuse"
+
+#: includes/views/settings-page.php:132
+msgid "PDF"
+msgstr "PDF"
+
+#: includes/views/settings-page.php:132
+msgid "Read in the page"
+msgstr "Lu dans la page"
+
+#: includes/views/settings-page.php:133
+msgid "Widgets"
+msgstr "Widgets"
+
+#: includes/views/settings-page.php:133
+msgid "Grid, carousel, mosaic, list"
+msgstr "Grille, carrousel, mosaïque, liste"
+
+#: includes/views/settings-page.php:148
+#: includes/views/settings-page.php:221
+msgid "How it works"
+msgstr "Comment ça marche"
+
+#: includes/views/settings-page.php:167
+msgid "Advanced: plugin language"
+msgstr "Avancé : langue du plugin"
+
+#: includes/views/settings-page.php:178
+msgid "Shortcuts"
+msgstr "Raccourcis"
+
+#: includes/views/settings-page.php:184
+msgid "Create a page with Videas"
+msgstr "Créer une page avec Videas"
+
+#: includes/views/settings-page.php:185
+msgid "Opens the editor with the block ready."
+msgstr "Ouvre l’éditeur avec le bloc prêt."
+
+#: includes/views/settings-page.php:194
+msgid "Upload media"
+msgstr "Envoyer un média"
+
+#: includes/views/settings-page.php:195
+msgid "From the editor, with the picker’s “Upload” button."
+msgstr "Depuis l’éditeur, avec le bouton « Téléverser » du sélecteur."
+
+#: includes/views/settings-page.php:203
+msgid "Open my library"
+msgstr "Ouvrir ma bibliothèque"
+
+#: includes/views/settings-page.php:213
+msgid "Help and examples, on the Videas help centre."
+msgstr "Aide et exemples, sur le centre d’aide Videas."
+
+#. translators: %s: the shortcode, [videas embed="…"].
+#: includes/views/settings-page.php:230
+#, php-format
+msgid "Without the block editor? Use the shortcode %s."
+msgstr "Sans l’éditeur de blocs ? Utilisez le shortcode %s."
+
+#: includes/views/settings-page.php:236
+msgid "See the syntax"
+msgstr "Voir la syntaxe"
+
+#: includes/views/settings-page.php:238
+msgid "A media item, in the page"
+msgstr "Un média, dans la page"
+
+#: includes/views/settings-page.php:240
+msgid "In a window, opened from its thumbnail"
+msgstr "En fenêtre, ouverte depuis sa miniature"
+
+#: includes/views/settings-page.php:242
+msgid "A collection"
+msgstr "Une collection"
+
+#: includes/views/settings-page.php:244
+msgid "An audio card"
+msgstr "Une carte audio"
+
+#: includes/views/settings-page.php:247
+msgid "embed is the media’s embed identifier; the block inserts it for you."
+msgstr "embed est l’identifiant d’intégration du média ; le bloc l’insère pour vous."
+
+#: includes/views/settings-page.php:262
+msgid "Default settings"
+msgstr "Réglages par défaut"
+
+#: includes/views/settings-page.php:263
+msgid "What a new block starts with. Each block stays adjustable in the editor."
+msgstr "Ce que reçoit un nouveau bloc. Chaque bloc reste réglable dans l’éditeur."
+
+#: includes/views/settings-page.php:269
+msgid "The player in the page, or a thumbnail that opens a window."
+msgstr "Le lecteur dans la page, ou une vignette qui ouvre une fenêtre."
+
+#: includes/views/settings-page.php:272
+msgid "In the page"
+msgstr "Dans la page"
+
+#: includes/views/settings-page.php:273
+msgid "In a window"
+msgstr "En fenêtre"
+
+#: includes/views/settings-page.php:278
+msgid "Format"
+msgstr "Format"
+
+#: includes/views/settings-page.php:279
+msgid "The player’s shape."
+msgstr "La forme du lecteur."
+
+#: includes/views/settings-page.php:290
+msgid "Starts muted, as browsers require."
+msgstr "Démarre en sourdine, comme l’exigent les navigateurs."
+
+#: includes/views/settings-page.php:296
+msgid "Videos in Google"
+msgstr "Vidéos dans Google"
+
+#: includes/views/settings-page.php:297
+msgid "Describes your videos to search engines (title, thumbnail, duration) so that they show in video results."
+msgstr "Décrit vos vidéos aux moteurs de recherche (titre, miniature, durée) pour qu’elles apparaissent dans les résultats vidéo."
+
+#. translators: %s: the Videas organization the site is connected to.
+#: includes/views/settings-page.php:311
+#, php-format
+msgid "Account %s"
+msgstr "Compte %s"
+
+#. translators: %s: how many media the organization holds.
+#: includes/views/settings-page.php:324
+#, php-format
+msgid "%s media"
+msgid_plural "%s media"
+msgstr[0] "%s média"
+msgstr[1] "%s médias"
+
+#: includes/views/settings-page.php:332
+msgid "Disconnect this site"
+msgstr "Déconnecter ce site"
+
+#: includes/views/settings-page.php:335
+msgid "Advanced: plugin language, access key"
+msgstr "Avancé : langue du plugin, clé d’accès"
+
+#: includes/views/settings-page.php:349
+msgid "Permissions of the key"
+msgstr "Permissions de la clé"
+
+#: includes/views/home/steps.php:23
+msgctxt "a step of using the block"
+msgid "Choose a media item item"
+msgstr "Choisissez un média"

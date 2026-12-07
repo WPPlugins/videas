@@ -1,0 +1,26 @@
+{
+  "name": "videas-wordpress",
+  "version": "0.1.0",
+  "description": "Gutenberg block for the Videas WordPress plugin.",
+  "license": "GPL-2.0-or-later",
+  "private": true,
+  "scripts": {
+    "start": "wp-scripts start",
+    "build": "wp-scripts build",
+    "lint:js": "wp-scripts lint-js",
+    "format": "wp-scripts format",
+    "packages-update": "wp-scripts packages-update",
+    "i18n": "npm run i18n:pot && npm run i18n:mo && npm run i18n:json",
+    "i18n:pot": "wp-env run cli bash -c 'cd wp-content/plugins/videas-wordpress && wp i18n make-pot . languages/videas.pot'",
+    "i18n:mo": "wp-env run cli bash -c 'cd wp-content/plugins/videas-wordpress && for po in languages/*.po; do wp i18n make-mo \"$po\" languages/; done'",
+    "i18n:json": "wp-env run cli bash -c 'cd wp-content/plugins/videas-wordpress && wp i18n make-json languages/ --no-purge --pretty-print' && node tools/i18n-merge-json.mjs",
+    "i18n:update-po": "wp-env run cli bash -c 'cd wp-content/plugins/videas-wordpress && for po in languages/*.po; do wp i18n update-po languages/videas.pot \"$po\"; done'",
+    "showcase:pages": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON showcase/pages.mjs",
+    "showcase:check": "node showcase/check.mjs"
+  },
+  "devDependencies": {
+    "@wordpress/env": "^11.13.0",
+    "@wordpress/scripts": "^27.0.0",
+    "playwright": "^1.62.1"
+  }
+}
